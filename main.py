@@ -761,17 +761,19 @@ def parse_message_intent(message: str) -> str:
                                         "remind me", "remind"]):
         return "snooze"
 
-    # Help keywords
-    if any(word in msg for word in ["help", "commands", "command", "?"]):
-        return "help"
+    # Recycling keywords (before pickup so "recycling day?" answers with the recycling type)
+    if any(word in msg for word in ["recycling", "recycle", "paper", "commingled"]):
+        return "recycling"
 
-    # Pickup/collection keywords
-    if any(word in msg for word in ["pickup", "collection", "trash", "when", "day", "schedule"]):
+    # Pickup/collection keywords. Checked before help: almost every question ends in "?",
+    # so "?" must never count as a help request.
+    if any(word in msg for word in ["pickup", "pick up", "pick-up", "collect", "trash",
+                                    "garbage", "bin", "when", "day", "schedule"]):
         return "pickup"
 
-    # Recycling keywords
-    if any(word in msg for word in ["recycling", "recycle", "paper", "commingled", "what"]):
-        return "recycling"
+    # Help keywords
+    if any(word in msg for word in ["help", "commands", "command"]):
+        return "help"
 
     return "unknown"
 
